@@ -1,0 +1,9 @@
+ortools==10.0.0rc1
+pandas>=2.2
+numpy>=2.0
+requests>=2.31
+streamlit>=1.40
+streamlit-folium>=0.22
+folium>=0.17
+plotly>=5.20
+matplotlib>=3.8

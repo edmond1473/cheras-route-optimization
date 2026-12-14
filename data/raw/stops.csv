@@ -1,0 +1,53 @@
+stop_id,name,type,query
+D0,Depot - Taming Jaya industrial area (Balakong),depot,Taman Perindustrian Cheras Jaya
+S01,EkoCheras Mall,mall,EkoCheras Mall
+S02,Cheras Leisure Mall,mall,Leisure Mall Cheras
+S03,Sunway Velocity Mall,mall,Sunway Velocity Mall
+S04,MyTOWN Shopping Centre,mall,MyTOWN
+S05,AEON Taman Maluri,mall,AEON Taman Maluri Shopping Centre
+S06,Cheras Sentral Mall,mall,Cheras Sentral
+S07,AEON Mall Cheras Selatan,mall,AEON Cheras Selatan
+S08,Hospital Canselor Tuanku Muhriz (HUKM),hospital,Hospital Canselor Tuanku Muhriz
+S09,Pantai Hospital Cheras,hospital,Pantai Hospital Cheras
+S10,UCSI University,university,UCSI University Kuala Lumpur
+S11,Taman Connaught,residential,Taman Connaught
+S12,Taman Midah,residential,Taman Midah
+S13,Taman Segar,residential,Taman Segar
+S14,Taman Mutiara,residential,Taman Mutiara Cheras
+S15,Taman Bukit Anggerik,residential,Taman Bukit Anggerik
+S16,Bandar Tun Hussein Onn,residential,Bandar Tun Hussein Onn
+S17,Taman Koperasi Cuepacs,residential,Taman Cuepacs
+S18,Bandar Mahkota Cheras,residential,Bandar Mahkota Cheras
+S19,Taman Len Seng,residential,Taman Len Seng
+S20,Taman Shamelin Perkasa,residential,Taman Shamelin Perkasa
+S21,Taman Taynton View,residential,Taman Taynton View
+S22,Bandar Sri Permaisuri,residential,Bandar Sri Permaisuri
+S23,Taman Cheras Indah,residential,Taman Cheras Indah
+S24,Taman Suntex,residential,Taman Suntex
+S26,Kampung Batu 9 Cheras,residential,Batu 9 Cheras
+S27,Taman Cheras Perdana,residential,Taman Cheras Perdana
+S28,Bandar Damai Perdana,residential,Bandar Damai Perdana
+S29,Kampung Cheras Baru,residential,Kampung Cheras Baru
+S30,Taman Pertama,residential,Taman Pertama
+S31,Taman Miharja,residential,Taman Miharja
+S32,Taman Bukit Teratai,residential,Taman Bukit Teratai
+S33,Taman Orkid,residential,Taman Orkid Cheras
+S34,Residensi PR1MA Alam Damai,residential,Alam Damai Cheras
+S35,Taman Supreme,residential,Taman Supreme Cheras
+S36,Taman Cheras Hartamas,residential,Cheras Hartamas
+S38,Taman Bukit Cheras,residential,Taman Bukit Cheras
+S39,Taman Sri Desa Aman,residential,Taman Desa Aman
+S40,Bandar Tun Razak,residential,Bandar Tun Razak
+S42,Taman Bukit Segar,residential,Taman Bukit Segar
+S43,Taman Cheras Utama,residential,Taman Cheras Utama
+S44,Taman Kota Cheras,residential,Taman Kota Cheras
+S45,Taman Sri Bahagia,residential,Taman Sri Bahagia Cheras
+S46,Taman Cheras Makmur,residential,Taman Cheras Makmur
+S47,Taman Megah (Batu 10),residential,Taman Megah Cheras
+S49,Taman Cheras Awana,residential,Taman Cheras Awana
+S50,Taman Sri Raya,residential,Taman Sri Raya
+S51,Taman Lagenda Mas,residential,Taman Lagenda Mas
+S52,Taman Mesra,residential,Taman Mesra Cheras
+S53,Flat Taman Bukit Permai,residential,Taman Bukit Permai Cheras
+S54,Taman Damai Impian,residential,Taman Impian Ehsan
+S56,Pos Malaysia Batu 9 Cheras,post office,Taman Cheras Mas
