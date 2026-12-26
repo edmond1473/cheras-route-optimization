@@ -41,13 +41,44 @@ Nearest neighbour is the fair comparison: it is what a sensible person does with
 Its weakness is that it is greedy. The last van ends up collecting the "leftover" stops scattered
 around the map, which the routes on the left of the map above show clearly.
 
-## Dashboard
+## How to run
+
+You need [Python](https://www.python.org/downloads/) 3.12 or newer. The data is already in this repo, so there is
+nothing else to download.
+
+**1. Get the code** (or click **Code → Download ZIP** on GitHub, unzip it, and open a terminal in that folder)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py          # http://localhost:8501
+git clone https://github.com/edmond1473/cheras-route-optimization.git
+cd cheras-route-optimization
 ```
+
+**2. Install and start**
+
+macOS / Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Windows (Command Prompt):
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard opens at http://localhost:8501. If Streamlit asks for an email the first time, just press Enter.
+Press `Ctrl+C` in the terminal to stop it.
+
+An internet connection is needed for the map background and for the road shapes of routes that are not cached yet.
+
+## Dashboard
 
 - **Route map:** before/after maps on real roads for any of the 30 days, KPI cards (km, fuel, van-hours, vans, CO₂) and the route of every van
 - **30-day results:** average km per method, saving for each day, and the yearly estimate
@@ -56,7 +87,9 @@ streamlit run app.py          # http://localhost:8501
 Every operating and cost assumption (fleet size, van capacity, time per stop, traffic, diesel price,
 fuel use, driver cost) can be changed in the sidebar, and the routes are re-planned live.
 
-## How to rebuild the data
+## Optional: rebuild the data
+
+Not needed to run the dashboard: the results are already in `data/processed/`.
 
 ```bash
 python src/geocode.py          # place names -> lat/lon (OpenStreetMap Nominatim, cached)
