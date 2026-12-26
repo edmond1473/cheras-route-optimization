@@ -155,18 +155,19 @@ with tab_map:
 
     st.caption(f"Day {day_no}: {len(day) - 1} stops, {int(day.parcels.sum())} parcels. "
                f"Deltas compare the optimised plan with **{baseline.lower()}**.")
-    k = st.columns(5)
-    k[0].metric("Road km", f"{o['km']:.0f}", f"{o['km'] - b['km']:+.0f} km ({o['km'] / b['km'] - 1:+.0%})",
-                delta_color="inverse")
-    k[1].metric("Fuel cost", f"RM {o['fuel_rm']:.0f}", rm_delta(o['fuel_rm'] - b['fuel_rm']),
-                delta_color="inverse")
-    k[2].metric("Van hours", f"{o['hours']:.1f}", f"{o['hours'] - b['hours']:+.1f} h",
-                delta_color="inverse")
-    k[3].metric("Vans used", o["vans"], f"{o['vans'] - b['vans']:+d}" if o["vans"] != b["vans"] else "same",
-                delta_color="inverse" if o["vans"] != b["vans"] else "off",
-                delta_arrow="auto" if o["vans"] != b["vans"] else "off")
-    k[4].metric("CO₂", f"{o['co2_kg']:.0f} kg", f"{o['co2_kg'] - b['co2_kg']:+.0f} kg",
-                delta_color="inverse")
+    # Horizontal container: cards wrap on narrow screens instead of cutting numbers off
+    k = st.container(horizontal=True, gap="medium")
+    k.metric("Road km", f"{o['km']:.0f}", f"{o['km'] - b['km']:+.0f} km ({o['km'] / b['km'] - 1:+.0%})",
+             delta_color="inverse", width="content")
+    k.metric("Fuel cost", f"RM {o['fuel_rm']:.0f}", rm_delta(o['fuel_rm'] - b['fuel_rm']),
+             delta_color="inverse", width="content")
+    k.metric("Van hours", f"{o['hours']:.1f}", f"{o['hours'] - b['hours']:+.1f} h",
+             delta_color="inverse", width="content")
+    k.metric("Vans used", o["vans"], f"{o['vans'] - b['vans']:+d}" if o["vans"] != b["vans"] else "same",
+             delta_color="inverse" if o["vans"] != b["vans"] else "off",
+             delta_arrow="auto" if o["vans"] != b["vans"] else "off", width="content")
+    k.metric("CO₂", f"{o['co2_kg']:.0f} kg", f"{o['co2_kg'] - b['co2_kg']:+.0f} kg",
+             delta_color="inverse", width="content")
 
     left, right = st.columns(2)
     with left:
@@ -206,15 +207,16 @@ with tab_sim:
     st.caption(f"{n_days} simulated days, each with {Settings().stops_per_day} stops and its own "
                f"parcel counts, run with the default operations settings. Compared with "
                f"**{baseline.lower()}**. Yearly figures assume {s.working_days} delivery days.")
-    k = st.columns(4)
-    k[0].metric("Km saved per day", f"{save.mean():.0%}",
-                f"range {save.min():.0%} to {save.max():.0%}", delta_color="off",
-                delta_arrow="off")
-    k[1].metric("Km saved per year", f"{km_yr:,.0f} km")
-    k[2].metric("Fuel saved per year", f"RM {rm_yr:,.0f}",
-                f"at RM {s.fuel_price_rm:.2f}/L, {s.fuel_l_per_100km:g} L/100 km",
-                delta_color="off", delta_arrow="off")
-    k[3].metric("CO₂ avoided per year", f"{co2_yr:.1f} t")
+    # Horizontal container: cards wrap on narrow screens instead of cutting numbers off
+    k = st.container(horizontal=True, gap="medium")
+    k.metric("Km saved per day", f"{save.mean():.0%}",
+             f"range {save.min():.0%} to {save.max():.0%}", delta_color="off",
+             delta_arrow="off", width="content")
+    k.metric("Km saved per year", f"{km_yr:,.0f} km", width="content")
+    k.metric("Fuel saved per year", f"RM {rm_yr:,.0f}",
+             f"at RM {s.fuel_price_rm:.2f}/L, {s.fuel_l_per_100km:g} L/100 km",
+             delta_color="off", delta_arrow="off", width="content")
+    k.metric("CO₂ avoided per year", f"{co2_yr:.1f} t", width="content")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -223,7 +225,8 @@ with tab_sim:
                      title="Average road km per day", labels={"km": "km per day", "method": ""})
         fig.update_traces(textposition="outside", hovertemplate="%{y}: %{x:.0f} km<extra></extra>")
         fig.update_yaxes(categoryorder="array", categoryarray=METHODS[::-1])
-        st.plotly_chart(style(fig), width="stretch")
+        # Fixed pixel margin so the longest bar's value label still fits when the chart is narrow
+        st.plotly_chart(style(fig).update_layout(margin=dict(r=45)), width="stretch")
     with c2:
         df = save.reset_index()
         fig = px.bar(df, x="day", y="saving", title=f"Km saved each day vs {baseline.lower()}",
