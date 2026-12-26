@@ -80,6 +80,8 @@ An internet connection is needed for the map background and for the road shapes 
 
 ## Dashboard
 
+![Dashboard: route map tab](assets/dashboard.jpg)
+
 - **Route map:** before/after maps on real roads for any of the 30 days, KPI cards (km, fuel, van-hours, vans, CO₂) and the route of every van
 - **30-day results:** average km per method, saving for each day, and the yearly estimate
 - **Method & assumptions**
@@ -111,7 +113,7 @@ python src/make_charts.py      # README images
 │   └── make_charts.py        # README images
 ├── data/raw/stops.csv        # the 51 drop points + depot (place names)
 ├── data/processed/           # locations, distance & time matrices, simulation results
-└── assets/                   # chart images
+└── assets/                   # chart images and dashboard screenshot
 ```
 
 ## Assumptions
